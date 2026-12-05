@@ -79,6 +79,21 @@ import type {
 } from '@chrischall/mcp-utils/fetchproxy';
 import type { HemnetBridge } from '../src/transport-fetchproxy.js';
 
+/** A complete `BridgeHealth['session']` block, overridable. */
+export function fakeSession(
+  overrides: Partial<BridgeHealth['session']> = {},
+): BridgeHealth['session'] {
+  return {
+    state: 'extension_disconnected',
+    pairCode: null,
+    extensionConnected: false,
+    unavailableCapabilities: [],
+    features: [],
+    platform: null,
+    ...overrides,
+  };
+}
+
 /** A complete `bridgeHealth()` snapshot (fetchproxy 2.5.0 shape), overridable. */
 export function fakeBridgeHealth(
   overrides: Partial<BridgeHealth> = {},
@@ -95,7 +110,7 @@ export function fakeBridgeHealth(
     lastFailureReason: null,
     consecutiveFailures: 0,
     lastExtensionMessageAt: null,
-    session: { state: 'extension_disconnected', pairCode: null, extensionConnected: false },
+    session: fakeSession(),
     keepAlive: {
       enabled: false,
       intervalMs: 0,

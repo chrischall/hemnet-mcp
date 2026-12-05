@@ -49,12 +49,12 @@ Hemnet sometimes fronts its GraphQL API with a Cloudflare bot challenge.
 When that happens the server switches (under the default
 `HEMNET_TRANSPORT=auto`) to a browser bridge that sends the same anonymous
 queries from a `www.hemnet.se` tab in your own browser — no Hemnet login
-needed. That needs the **ContextMint Bridge** extension, installed from
-[its releases](https://github.com/nullnet-app/contextmint-bridge/releases):
-in Chrome, unzip the chrome zip and load it unpacked, then approve the
-pairing prompt the first time. Safari isn't available yet (it will ship
-inside the ContextMint app, which has no public download), so use Chrome
-for now.
+needed. That needs the **ContextMint Bridge** extension: install it from
+the Chrome Web Store or, for Safari, the App Store; or, as a fallback, load
+the Chrome zip from
+[its releases](https://github.com/nullnet-app/contextmint-bridge/releases)
+unpacked. The first call prints an 8-digit pair code (`NNNN-NNNN`): check it
+matches the extension popup and approve it once.
 
 ContextMint Bridge is the fetchproxy browser extension under its new name,
 from the same maintainer — fetchproxy's own README

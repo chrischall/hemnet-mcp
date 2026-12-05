@@ -28,8 +28,9 @@ www.hemnet.se tab (no login needed, just a cleared Cloudflare session).
 drops or re-scopes the wall, `auto` transparently rides the direct path
 again. This makes hemnet-mcp a fetchproxy member like homes-mcp/redfin,
 but **lazily** — the bridge is only built if/when the direct path is
-actually walled, and the fetchproxy fleet shares port `37149`
-(`HEMNET_WS_PORT`).
+actually walled, and the fetchproxy fleet shares one port (37149, the
+`@fetchproxy/server` default; `FETCHPROXY_WS_PORT` moves it for every
+server, `HEMNET_WS_PORT` for this one only — never hard-code the literal).
 
 **Dual-purpose by design.** hemnet-mcp is both (1) a standalone stdio MCP
 server (the `bin`), and (2) an importable library (`import … from
@@ -118,10 +119,11 @@ it.
 
 ```bash
 npm install
-npm run build          # tsc → dist/ (with .d.ts for the library) + esbuild bundle → dist/bundle.js
-npm test               # vitest run
+npm run build          # tsc → dist/ (with .d.ts for the library) + mcp-utils-bundle → dist/bundle.js
+npm test               # typecheck (src + tests) + vitest run
 npm run test:coverage  # v8 coverage — 100% enforced on src/** (excl. index.ts)
-npm run typecheck      # tsc --noEmit
+npm run typecheck      # tsc -p tsconfig.test.json (src, tests, configs)
+npm run skills:check   # generated SKILL.md sections match manifest/mint.yaml/_meta.mint
 node dist/index.js     # launch the stdio server
 ```
 
@@ -193,26 +195,12 @@ client + formatters directly to produce normalised records for
 cross-portal comparison. `npm run build` emits `.d.ts` alongside the JS so
 the types come through.
 
-## Publishing constraints
+## Publishing and versioning
 
-The MCP Registry caps `server.json`'s `description` at **100 characters**
-(HTTP 422 otherwise). Sanity-check before committing a change:
-
-```bash
-node -e "console.log(require('./server.json').description.length)"
-```
-
-## Versioning (release-please — do not hand-bump)
-
-`release-please` owns versioning. The `VERSION` literal in `src/index.ts`
-is marked `// x-release-please-version` and asserted against
-`package.json#version` by `tests/version-sync.test.ts`. Version lives in:
-`package.json`, `package-lock.json`, `src/index.ts`, `manifest.json`,
-`server.json` (`$.version` + `$.packages[*].version`),
-`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` — all
-registered in `release-please-config.json` `extra-files`. Conventional-
-commit PR titles drive the bump (`feat:` minor, `fix:` patch, `feat!:`
-major; `chore`/`docs`/`ci`/`test`/`build`/`refactor` don't release).
+The `server.json` 100-char description cap, the version-carrying files and
+"release-please owns versions, never hand-bump" are fleet rules: see
+`docs/fleet-conventions.md` in `chrischall/workflows` (enforced here by
+`tests/packaging.test.ts` and `tests/version-sync.test.ts`).
 
 <!-- pr-workflow:v3 -->
 ## Pull requests & release notes

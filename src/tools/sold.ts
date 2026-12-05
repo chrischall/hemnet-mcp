@@ -27,7 +27,7 @@ export function registerSoldTools(
       title: 'Search Hemnet sold listings (slutpriser)',
       description:
         'Search SOLD property listings ("slutpriser") on hemnet.se by location and optional filters. Each result carries the achieved final price, the asking price, and the over/under-asking percentage — the core comps signal for valuation. Provide `location_ids` (from hemnet_autocomplete_location) or a free-text `location`. Read-only.',
-      _meta: homeMeta('lookup', SOLD_ALIASES),
+      _meta: homeMeta('lookup', { aliases: SOLD_ALIASES }),
       annotations: {
         title: 'Search Hemnet sold listings (slutpriser)',
         readOnlyHint: true,

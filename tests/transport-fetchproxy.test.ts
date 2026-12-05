@@ -103,7 +103,7 @@ describe('HemnetFetchproxyTransport', () => {
   });
 
   it('appends the remediation hint for a typed bridge error and keeps it as cause', async () => {
-    const original = new FetchproxyBridgeDownError('bridge down');
+    const original = new FetchproxyBridgeDownError({ originalError: 'bridge down' });
     const bridge = fakeBridge({
       fetch: vi.fn(async () => {
         throw original;
