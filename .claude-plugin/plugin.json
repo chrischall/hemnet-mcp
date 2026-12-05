@@ -4,7 +4,7 @@
   "version": "1.2.0",
   "description": "Hemnet.se real estate tools for Claude — search, sold prices, listings, and market stats via MCP",
   "author": {
-    "name": "Chris Chall"
+    "name": "Chris Hall"
   },
   "homepage": "https://github.com/chrischall/hemnet-mcp",
   "repository": "https://github.com/chrischall/hemnet-mcp",
