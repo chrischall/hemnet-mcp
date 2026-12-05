@@ -36,10 +36,10 @@ const noSleep = async (): Promise<void> => {};
 
 describe('DirectTransport', () => {
   it('POSTs the operation and returns the envelope', async () => {
-    const fetchImpl = vi.fn(async () =>
+    const fetchImpl = vi.fn(async (_url: string | URL | Request, _init?: RequestInit) =>
       jsonResponse(200, { data: { ok: true } }),
     );
-    const t = new DirectTransport({ fetchImpl, version: '1.2.3' });
+    const t = new DirectTransport({ fetchImpl: fetchImpl as typeof fetch, version: '1.2.3' });
     const res = await t.graphql('query X { x }', { a: 1 });
     expect(res).toEqual({ data: { ok: true } });
     expect(fetchImpl).toHaveBeenCalledOnce();
@@ -56,8 +56,8 @@ describe('DirectTransport', () => {
   });
 
   it('honours a custom endpoint', async () => {
-    const fetchImpl = vi.fn(async () => jsonResponse(200, { data: {} }));
-    const t = new DirectTransport({ fetchImpl, endpoint: 'http://x/gql' });
+    const fetchImpl = vi.fn(async (_url: string | URL | Request) => jsonResponse(200, { data: {} }));
+    const t = new DirectTransport({ fetchImpl: fetchImpl as typeof fetch, endpoint: 'http://x/gql' });
     await t.graphql('q', {});
     expect(fetchImpl.mock.calls[0]![0]).toBe('http://x/gql');
   });

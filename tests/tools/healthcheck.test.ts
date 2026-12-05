@@ -9,6 +9,7 @@ import {
   fakeBridge,
   fakeBridgeHealth,
   fakeBridgeTransport,
+  fakeSession,
 } from '../helpers.js';
 import { HemnetClient } from '../../src/client.js';
 import { CloudflareChallengeError } from '../../src/transport-direct.js';
@@ -128,7 +129,7 @@ describe('hemnet_healthcheck on the fetchproxy path', () => {
     const health = fakeBridgeHealth({
       role: 'host',
       lastExtensionMessageAt: 1_756_850_000_000,
-      session: { state: 'linked', pairCode: null, extensionConnected: true },
+      session: fakeSession({ state: 'linked', pairCode: null, extensionConnected: true }),
     });
     const body = await runHealthcheck({
       ...fakeTransport(() => OK_ENVELOPE),
@@ -150,7 +151,7 @@ describe('hemnet_healthcheck on the fetchproxy path', () => {
 
   it('classifies a session-not-ready throw and names the pending pair code', async () => {
     const health = fakeBridgeHealth({
-      session: { state: 'pair_pending', pairCode: '4711', extensionConnected: true },
+      session: fakeSession({ state: 'pair_pending', pairCode: '4711', extensionConnected: true }),
     });
     const body = await runHealthcheck({
       ...fakeTransport(() => {
@@ -176,7 +177,7 @@ describe('hemnet_healthcheck on the fetchproxy path', () => {
       },
       status: () =>
         fakeBridgeHealth({
-          session: { state: 'no_session', pairCode: null, extensionConnected: true },
+          session: fakeSession({ state: 'no_session', pairCode: null, extensionConnected: true }),
         }),
     });
     const body = await runHealthcheck(new HemnetFetchproxyTransport({ bridge }));

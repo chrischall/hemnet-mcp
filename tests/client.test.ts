@@ -104,7 +104,7 @@ describe('HemnetClient.healthcheck', () => {
 describe('HemnetClient constructor', () => {
   it('accepts an explicit transport', () => {
     const client = new HemnetClient({
-      transport: { graphql: async () => ({ data: {} }) },
+      transport: { graphql: async <T>() => ({ data: {} as T }) },
     });
     expect(client).toBeInstanceOf(HemnetClient);
   });
