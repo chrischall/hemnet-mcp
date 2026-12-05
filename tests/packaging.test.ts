@@ -1,23 +1,19 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync, existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
+import { checkPackaging, checkReleaseFiles } from '@chrischall/mcp-utils/test';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(import.meta.dirname, '..');
 
-// Claude Code reads a plugin's MCP config from `mcpServers`; an `mcp` key
-// is silently ignored (`claude plugin validate`: "Unknown field 'mcp'").
-describe('plugin packaging', () => {
-  const plugin = JSON.parse(
-    readFileSync(join(root, '.claude-plugin', 'plugin.json'), 'utf8'),
-  ) as Record<string, unknown>;
-
-  it('declares the MCP config under mcpServers, not mcp', () => {
-    expect(plugin).not.toHaveProperty('mcp');
-    expect(plugin.mcpServers).toBe('./.mcp.json');
+// The publish-time invariants that only fail once a tag exists: plugin.json's
+// `mcpServers` (Claude Code ignores an `mcp` key), `.mcp.json` launching via
+// npx, server.json's 100-char description and schema date, the mcpb manifest
+// schema, and every version-bearing file registered with release-please.
+describe('packaging', () => {
+  it('meets the fleet packaging invariants', () => {
+    expect(checkPackaging({ root })).toEqual([]);
   });
 
-  it('points mcpServers at a file that exists', () => {
-    expect(existsSync(join(root, String(plugin.mcpServers)))).toBe(true);
+  it('keeps every version-bearing file in release-please extra-files', () => {
+    expect(checkReleaseFiles({ root, versionFiles: ['src/index.ts'] })).toEqual([]);
   });
 });
