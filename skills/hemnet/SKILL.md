@@ -19,7 +19,7 @@ areas in **m²**, rooms as a number.
 
 ### Hosted (claude.ai connector)
 
-Add `https://mcp.nullnet.app/c/<account>/hemnet/mcp` as a custom connector in claude.ai (Settings → Connectors), with your mcp-host account name for `<account>`. Nothing runs on your machine, but your browser does: the hosted server reaches Hemnet through your signed-in tab, so the ContextMint Bridge steps below still apply.
+Add `https://mcp.nullnet.app/c/<account>/hemnet/mcp` as a custom connector in claude.ai (Settings → Connectors), with your mcp-host account name for `<account>`. Nothing runs on your machine, but your browser may be needed: when Hemnet walls the hosted server's direct requests, it falls back to a Hemnet tab in your browser, so the ContextMint Bridge steps below still apply.
 
 ### Local (Claude Code, Claude Desktop, any MCP client)
 
@@ -47,10 +47,10 @@ Anywhere else, add it to `.mcp.json` in your project (or `~/.claude.json`):
 
 ### Browser bridge (ContextMint Bridge)
 
-Hemnet is reached through your own signed-in browser tab, so it needs the **ContextMint Bridge** extension (the renamed fetchproxy extension, same maintainer):
+Hemnet is fetched directly first. Only when the site walls that request (a bot challenge) does the call go through a Hemnet tab in your own browser, which needs the **ContextMint Bridge** extension (the renamed fetchproxy extension, same maintainer). No sign-in is needed.
 
-- **Install:** from the Chrome Web Store or, for Safari, the App Store (both list it as ContextMint Bridge); or load the Chrome zip from [nullnet-app/contextmint-bridge releases](https://github.com/nullnet-app/contextmint-bridge/releases) unpacked (`chrome://extensions` → Developer mode → Load unpacked), verifying it first with `shasum -a 256 -c contextmint-bridge-chrome-<version>.zip.sha256`.
-- **Sign in** to Hemnet in that browser and leave a tab open.
+- **Install:** the Chrome Web Store and App Store listings (both as ContextMint Bridge) are not public yet. Until they are, install a build from [nullnet-app/contextmint-bridge releases](https://github.com/nullnet-app/contextmint-bridge/releases): for Chrome, verify the zip with `shasum -a 256 -c contextmint-bridge-chrome-<version>.zip.sha256` and load it unpacked (`chrome://extensions` → Developer mode → Load unpacked); for Safari, follow the bridge repo's README.
+- **Open** a Hemnet tab in that browser when the bridge is needed; a normal page view is enough.
 - **Pair once:** the first call prints an 8-digit pair code (`NNNN-NNNN`); check it matches the extension popup and approve. The approval persists.
 - **Two browsers with the extension?** The other one prints a fresh pair code on every call while the call still succeeds. Do not approve those codes.
 <!-- /fleet:setup -->
@@ -117,7 +117,7 @@ Hemnet is a member of the **home** group (mcp-host context groups): 10 of 11 too
 - Every other hinted tool, by intent:
   - **lookup:** `hemnet_autocomplete_location`, `hemnet_search_listings`, `hemnet_get_listing`, `hemnet_get_listing_photos`, `hemnet_search_sold`, `hemnet_get_sold_listing`, `hemnet_compare_listings`, `hemnet_get_by_address`, `hemnet_get_market_stats`
   - **other:** `hemnet_calculate_mortgage`
-- **Browser-bridged:** every call rides your signed-in tab through the ContextMint Bridge, so when the browser is closed (or the extension is not connected) the group answers that Hemnet needs your browser open, rather than an empty list.
+- **Browser bridge as a fallback:** calls go direct; only when Hemnet walls them do they ride a browser tab through the ContextMint Bridge, and then a closed browser (or an unconnected extension) makes the group answer that Hemnet needs your browser open, rather than an empty list.
 <!-- /fleet:context-groups -->
 
 There is no account, so nothing lists the person's homes or saved
