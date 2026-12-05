@@ -28,8 +28,9 @@ www.hemnet.se tab (no login needed, just a cleared Cloudflare session).
 drops or re-scopes the wall, `auto` transparently rides the direct path
 again. This makes hemnet-mcp a fetchproxy member like homes-mcp/redfin,
 but **lazily** — the bridge is only built if/when the direct path is
-actually walled, and the fetchproxy fleet shares port `37149`
-(`HEMNET_WS_PORT`).
+actually walled, and the fetchproxy fleet shares one port (37149, the
+`@fetchproxy/server` default; `FETCHPROXY_WS_PORT` moves it for every
+server, `HEMNET_WS_PORT` for this one only — never hard-code the literal).
 
 **Dual-purpose by design.** hemnet-mcp is both (1) a standalone stdio MCP
 server (the `bin`), and (2) an importable library (`import … from

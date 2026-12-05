@@ -1,24 +1,17 @@
 /**
- * `_meta.mint` hints (the mcp-host context-groups contract): which canonical
- * group a tool belongs to, what kind of ask it answers, and everyday words
- * its name and description lack. Inert data to any other client.
+ * `_meta.mint` hints (the mcp-host context-groups contract), built with the
+ * shared `@chrischall/mcp-utils/mint` builder: which canonical group a tool
+ * belongs to, what kind of ask it answers, and everyday words its name and
+ * description lack. Inert data to any other client.
  *
  * Hemnet is an anonymous property search with no account, so there is no
  * listable set of the person's subjects and every search needs a place the
  * person names: no tool is canonical, none declares `subject` or `when`.
  */
-type MintIntent = 'lookup' | 'other';
+import { mintMeta } from '@chrischall/mcp-utils/mint';
 
-interface MintHint {
-  domain: 'home';
-  intent: MintIntent;
-  aliases?: string[];
-}
-
-/** A home-group hint with the given intent (and optional aliases). */
-export function homeMeta(intent: MintIntent, aliases?: string[]): { mint: MintHint } {
-  return { mint: aliases ? { domain: 'home', intent, aliases } : { domain: 'home', intent } };
-}
+/** A home-group hint: `homeMeta('lookup', { aliases })`. */
+export const homeMeta = mintMeta('home');
 
 /** What people say when they are house-hunting in Sweden. Lowercase, ≤ 8, each ≤ 40 chars. */
 export const FOR_SALE_ALIASES = ['for sale', 'house hunting', 'apartment', 'bostad', 'lägenhet', 'villa', 'till salu'];

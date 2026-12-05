@@ -51,13 +51,6 @@ export class BridgeHttpStatusError extends Error {
 }
 
 /**
- * The whole fetchproxy fleet shares ONE concentrator port — the
- * ContextMint Bridge extension dials it, and servers host/peer-elect on it.
- * Never default to a "unique" port; override only for test isolation.
- */
-const DEFAULT_WS_PORT = 37_149;
-
-/**
  * The minimal slice of `FetchproxyTransport` this adapter drives —
  * narrow so tests can fake it without modelling the whole verb surface.
  * The real `createFetchproxyTransport` return value satisfies it. It
@@ -77,7 +70,12 @@ export interface HemnetBridge extends BridgeHealthcheckTransport {
 export interface FetchproxyTransportOptions {
   /** Client version, forwarded to the bridge's status/banner. */
   version?: string;
-  /** Concentrator port. Default `HEMNET_WS_PORT` env, then 37149. */
+  /**
+   * Concentrator port. Default `HEMNET_WS_PORT`; when that is unset the
+   * port stays undefined so `@fetchproxy/server` applies its own
+   * `FETCHPROXY_WS_PORT ?? FETCHPROXY_DEFAULT_PORT` default — the one port
+   * the whole fleet shares. Override only for test isolation.
+   */
   port?: number;
   /** Per-request bridge deadline in ms. Default 20000. */
   timeoutMs?: number;
@@ -102,7 +100,7 @@ export class HemnetFetchproxyTransport implements HemnetTransport {
       () =>
         opts.bridge ??
         createFetchproxyTransport({
-          port: opts.port ?? readPortEnv('HEMNET_WS_PORT', DEFAULT_WS_PORT),
+          port: opts.port ?? readPortEnv('HEMNET_WS_PORT'),
           serverName: 'hemnet-mcp',
           version: opts.version ?? '0.0.0',
           // 'hemnet.se' matches www.hemnet.se (exact host or any subdomain).
