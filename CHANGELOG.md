@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.2.1](https://github.com/chrischall/hemnet-mcp/compare/v1.2.0...v1.2.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* adopt mcp-utils 3.13 shared kit (brief view, mint hints, bridge port) ([#176](https://github.com/chrischall/hemnet-mcp/issues/176)) ([e6fff02](https://github.com/chrischall/hemnet-mcp/commit/e6fff02008d6ad97fc4a022d57fbc36e6a67c5fd))
+* **deps:** Bump @chrischall/mcp-utils ([#170](https://github.com/chrischall/hemnet-mcp/issues/170)) ([4bc9560](https://github.com/chrischall/hemnet-mcp/commit/4bc95602345253e807cd62d1f00ceee262db8dbd))
+* **deps:** Bump @fetchproxy/server ([#180](https://github.com/chrischall/hemnet-mcp/issues/180)) ([2ef99c6](https://github.com/chrischall/hemnet-mcp/commit/2ef99c639d6ad51b21386878785843fbbb73c327))
+* **deps:** bump mcp-utils to 3.13.1 and address 3.13 kit review follow-ups ([#178](https://github.com/chrischall/hemnet-mcp/issues/178)) ([2dbb7a5](https://github.com/chrischall/hemnet-mcp/commit/2dbb7a5fdf9dce308034ffaf6492337ebeac396c))
+* **deps:** bump mcp-utils to 3.13.2 and regenerate skill sections ([#179](https://github.com/chrischall/hemnet-mcp/issues/179)) ([97b281c](https://github.com/chrischall/hemnet-mcp/commit/97b281c0cdd071c6dcd77c54e28e57854ad7ffe9))
+* **deps:** Bump the production-dependencies group with 2 updates ([#168](https://github.com/chrischall/hemnet-mcp/issues/168)) ([cf2afa7](https://github.com/chrischall/hemnet-mcp/commit/cf2afa799052e66b1ba881cf4a29ff420f759080))
+* **deps:** Bump the security group across 1 directory with 2 updates ([#173](https://github.com/chrischall/hemnet-mcp/issues/173)) ([d5902fd](https://github.com/chrischall/hemnet-mcp/commit/d5902fdfe0e2f04c80bffb524f0a3b744d0658bc))
+
 ## [1.2.0](https://github.com/chrischall/hemnet-mcp/compare/v1.1.15...v1.2.0) (2026-11-04)
 
 
