@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.2.2](https://github.com/chrischall/hemnet-mcp/compare/v1.2.1...v1.2.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump @chrischall/mcp-utils to 3.17.1 ([#186](https://github.com/chrischall/hemnet-mcp/issues/186)) ([f99ffb9](https://github.com/chrischall/hemnet-mcp/commit/f99ffb9c4c4e7fce31436609f10490462e53e3a0))
+* **deps:** bump the MCP SDK to 2.6.0 ([#187](https://github.com/chrischall/hemnet-mcp/issues/187)) ([77b67d1](https://github.com/chrischall/hemnet-mcp/commit/77b67d1b5572df01c02924a9a3fc79e0ccecf467))
+
+
+### Documentation
+
+* **readme:** say the ContextMint Bridge store listings aren't public yet ([#184](https://github.com/chrischall/hemnet-mcp/issues/184)) ([77edfe6](https://github.com/chrischall/hemnet-mcp/commit/77edfe6ce67be12ae19377fe90ab532c2a4a849c))
+
 ## [1.2.1](https://github.com/chrischall/hemnet-mcp/compare/v1.2.0...v1.2.1) (2026-12-17)
 
 
