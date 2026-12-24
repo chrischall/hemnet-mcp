@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.3](https://github.com/chrischall/hemnet-mcp/compare/v1.2.2...v1.2.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** Bump @fetchproxy/server from 3.9.0 to 3.10.0 in the production-dependencies group ([#190](https://github.com/chrischall/hemnet-mcp/issues/190)) ([44b5c76](https://github.com/chrischall/hemnet-mcp/commit/44b5c76b085fc3028e1dfdd8189c0032f7126da6))
+
 ## [1.2.2](https://github.com/chrischall/hemnet-mcp/compare/v1.2.1...v1.2.2) (2026-12-23)
 
 
